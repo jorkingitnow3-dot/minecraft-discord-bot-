@@ -1,0 +1,267 @@
+# ⛏️ Minecraft Discord Bot — Full Feature Pack
+
+A complete, production-ready Discord bot built for Minecraft servers. Includes moderation, event hosting, in-game rank sync, economy, gambling games, and more.
+
+---
+
+## 📋 Feature List
+
+### 🛡️ Moderation (12 commands)
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/ban` | Mod+ | Ban a member with reason & message delete |
+| `/kick` | Jr.Mod+ | Kick a member |
+| `/mute` | Jr.Mod+ | Timeout (mute) for 1 min to 4 weeks |
+| `/unmute` | Jr.Mod+ | Remove timeout |
+| `/warn` | Jr.Mod+ | Issue a warning (DMs user) |
+| `/warnings` | Jr.Mod+ | View all warnings for a user |
+| `/clearwarn` | Mod+ | Clear all warnings |
+| `/purge` | Mod+ | Delete up to 100 messages |
+| `/slowmode` | Mod+ | Set channel slowmode |
+| `/lock` | Mod+ | Lock a channel |
+| `/unlock` | Mod+ | Unlock a channel |
+| `/nick` | Jr.Mod+ | Change member nickname |
+
+### 📋 Rules (5 subcommands)
+| Command | Description |
+|---------|-------------|
+| `/rules list` | Show all rules in embed |
+| `/rules add` | Add a new rule |
+| `/rules remove` | Remove by number |
+| `/rules edit` | Edit a rule |
+| `/rules post` | Post rules to #rules channel |
+
+### 🎉 Events (4 subcommands)
+| Command | Description |
+|---------|-------------|
+| `/event create` | Create event (name, desc, date, prize, max players) |
+| `/event list` | List all upcoming events |
+| `/event cancel` | Cancel and announce cancellation |
+| `/event announce` | Post event to #events channel with @everyone |
+
+### ⛏️ Minecraft Integration
+| Command | Description |
+|---------|-------------|
+| `/link` | Link MC account (validates with Mojang API) |
+| `/rank set` | Set in-game rank role (Owner/Admin/VIP+/VIP/Member) |
+| `/rank check` | Check user's linked MC account and ranks |
+| `/rank remove` | Remove all rank roles |
+| `/mcstatus` | Live Minecraft server status (players, version, MOTD) |
+
+### 🎮 Mini Games
+| Command | Description |
+|---------|-------------|
+| `/coinflip` | Heads or tails — bet or just flip |
+| `/dice` | Roll dice against the bot |
+| `/rps` | Rock, Paper, Scissors |
+
+### 🎰 Gambling
+| Command | Description |
+|---------|-------------|
+| `/slots` | Slot machine (7️⃣=100x, 💎=50x, ⭐=20x) |
+| `/roulette` | Full roulette (red/black/green/odd/even/number) |
+| `/blackjack` | Interactive blackjack with Hit/Stand/Double |
+| `/crash` | Multiplier crash game — cash out before it crashes! |
+
+### 💰 Economy
+| Command | Description |
+|---------|-------------|
+| `/balance` | Check coins (yours or others) |
+| `/daily` | Daily reward + streak bonus |
+| `/transfer` | Send coins to another player |
+| `/leaderboard` | Top 10 richest players |
+| `/give` | Staff: give coins to a player |
+
+### ℹ️ Info
+| Command | Description |
+|---------|-------------|
+| `/help` | All commands list |
+| `/ping` | Bot + API latency |
+| `/serverinfo` | Server stats |
+| `/userinfo` | Member details and roles |
+| `/avatar` | Full-size avatar |
+| `/suggest` | Submit suggestions (posts to #suggestions with ✅❌) |
+
+### ⚙️ Admin
+| Command | Permission | Description |
+|---------|-----------|-------------|
+| `/announcement` | Staff+ | Embed announcement with @everyone option |
+| `/poll` | Jr.Mod+ | Multi-option poll with auto-results |
+| `/giveaway` | Staff+ | Timed giveaway with random winner selection |
+| `/staffpromote` | Owner | Promote a member to Jr.Mod/Mod/Staff |
+
+---
+
+## 🚀 Setup Guide
+
+### Step 1: Create Discord Bot
+1. Go to https://discord.com/developers/applications
+2. Click **New Application** → name it
+3. Go to **Bot** tab → click **Add Bot**
+4. Enable **Privileged Intents**: Server Members, Message Content, Presence
+5. Copy your **Bot Token**
+6. Go to **OAuth2 → URL Generator** → check `bot` + `applications.commands`
+7. Bot Permissions: Administrator (or select individual ones)
+8. Open the generated URL to invite the bot
+
+### Step 2: Get IDs
+Enable **Developer Mode** in Discord (Settings → Advanced → Developer Mode)
+- Right-click your server → **Copy Server ID** → `GUILD_ID`
+- Go to your app → **General Information** → `CLIENT_ID`
+
+### Step 3: Create Staff Roles in Discord
+Create these roles in your Discord server (in order from top to bottom):
+- `Owner` → copy ID
+- `Staff` → copy ID
+- `Mod` → copy ID
+- `Jr. Mod` → copy ID
+
+Create Minecraft rank roles:
+- `[Owner]`, `[Admin]`, `[VIP+]`, `[VIP]`, `[Member]` → copy each ID
+
+### Step 4: Configure .env
+```bash
+cp .env.example .env
+```
+Fill in all values in `.env`
+
+### Step 5: Create Channels
+Create these channels and get their IDs:
+- `#logs` → `LOG_CHANNEL_ID`
+- `#welcome` → `WELCOME_CHANNEL_ID`
+- `#rules` → `RULES_CHANNEL_ID`
+- `#events` → `EVENT_CHANNEL_ID`
+- `#suggestions` → `SUGGESTION_CHANNEL_ID`
+
+### Step 6: Install & Run
+```bash
+npm install
+npm start
+```
+
+---
+
+## 🌐 Running 24/7 for FREE
+
+### Option 1: Railway.app (BEST — Recommended)
+1. Push code to GitHub
+2. Go to https://railway.app → sign up (free tier available)
+3. New Project → Deploy from GitHub
+4. Add all environment variables in the Railway dashboard
+5. It auto-deploys and stays online 24/7
+
+### Option 2: Render.com (Free)
+1. Push code to GitHub
+2. Go to https://render.com → New → Web Service
+3. Connect your repo
+4. Set **Build Command**: `npm install`
+5. Set **Start Command**: `node index.js`
+6. Add environment variables
+7. **Important**: Render free tier sleeps after 15 min of inactivity. Use https://uptimerobot.com to ping your service URL every 10 minutes to keep it awake.
+
+### Option 3: Fly.io (Free tier)
+```bash
+# Install flyctl
+curl -L https://fly.io/install.sh | sh
+
+# Login and deploy
+fly auth login
+fly launch
+fly secrets set BOT_TOKEN=your_token CLIENT_ID=... GUILD_ID=...
+fly deploy
+```
+
+### Option 4: Oracle Cloud Always Free
+1. Sign up at https://cloud.oracle.com (requires credit card but NEVER charges for free tier)
+2. Create an **Always Free** ARM VM (4 CPU, 24GB RAM for free!)
+3. SSH in and run:
+```bash
+sudo apt update && sudo apt install nodejs npm -y
+git clone your-repo
+cd minecraft-discord-bot
+npm install
+npm install -g pm2
+pm2 start index.js --name "mcbot"
+pm2 startup && pm2 save
+```
+
+### Option 5: Local PC with PM2
+If you have a PC that stays on:
+```bash
+npm install -g pm2
+pm2 start index.js --name mcbot
+pm2 startup  # auto-start on reboot
+pm2 save
+```
+
+---
+
+## ⚙️ Minecraft RCON Setup (Optional)
+To enable live rank sync from in-game:
+1. In your `server.properties`:
+```
+enable-rcon=true
+rcon.port=25575
+rcon.password=YourSecurePassword
+broadcast-rcon-to-ops=false
+```
+2. Set `MC_HOST`, `MC_RCON_PORT`, `MC_RCON_PASSWORD` in `.env`
+
+---
+
+## 📁 File Structure
+```
+minecraft-discord-bot/
+├── index.js              # Bot entry point
+├── package.json
+├── .env                  # Your config (DO NOT SHARE)
+├── .env.example          # Template
+├── commands/
+│   ├── moderation/       # ban, kick, mute, warn, purge, etc.
+│   ├── roles/            # rank, link
+│   ├── events/           # event
+│   ├── games/            # coinflip, dice, rps
+│   ├── gambling/         # slots, roulette, blackjack, crash, economy
+│   ├── info/             # help, ping, serverinfo, userinfo, etc.
+│   └── admin/            # announcement, poll, giveaway, staffpromote
+├── utils/
+│   ├── database.js       # JSON-based data storage
+│   ├── permissions.js    # Staff hierarchy
+│   └── logger.js         # Join/leave logging
+└── data/                 # Auto-created JSON files
+    ├── economy.json
+    ├── warnings.json
+    ├── rules.json
+    ├── events.json
+    ├── mclinks.json
+    └── suggestions.json
+```
+
+---
+
+## 🔧 Customization
+
+### Change starting coins
+In `.env`: `STARTING_COINS=1000`
+
+### Change daily reward
+In `.env`: `DAILY_COINS=500`
+
+### Add more Minecraft ranks
+In `commands/roles/rank.js`, add to `RANK_MAP` and the slash command choices.
+
+---
+
+## ❓ Troubleshooting
+
+**Bot not responding to commands?**
+- Make sure slash commands are registered (shown in console on startup)
+- Check bot has `applications.commands` scope
+- Commands can take up to 1 hour to appear globally (guild commands are instant)
+
+**"Missing Access" errors?**
+- Bot role must be above the roles it tries to assign in the role hierarchy
+
+**Commands not showing?**
+- Wait up to 1 minute after bot starts
+- Try `/` in Discord to see if commands appear
